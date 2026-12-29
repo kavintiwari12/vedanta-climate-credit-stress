@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vedanta climate credit stress test</title>
+<meta name="description" content="Test how carbon prices and outage days move Vedanta's interest cover and leverage. Public data only.">
+<style>
+:root{color-scheme:light;--bg:#fff;--panel:#f5f7fa;--ink:#191919;--mute:#5d6470;--line:#dde2e9;--accent:#1b64be;--bad:#b3261e;--badbg:#fbe9e7;--ok:#006c10;--okbg:#e8f5ea}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#14171c;--panel:#1d2229;--ink:#efefef;--mute:#a3abb7;--line:#323945;--accent:#6aabf1;--bad:#ff9a92;--badbg:#3b1f1e;--ok:#7fd68c;--okbg:#1b3320}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main,header,footer{max-width:1080px;margin:0 auto;padding:0 20px}
+header{padding-top:40px}
+h1{font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.15;margin:0 0 10px;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:1.2rem;margin:44px 0 6px}
+p{max-width:68ch;margin:0 0 12px}.mute{color:var(--mute);font-size:.92rem}
+a{color:var(--accent)}
+.tool{display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:28px;margin-top:18px;align-items:start}
+.tool>*{min-width:0}
+.controls{background:var(--panel);border-radius:10px;padding:18px}
+label{display:block;font-size:.92rem;margin-bottom:16px}
+label b{float:right;font-variant-numeric:tabular-nums}
+input[type=range],select{width:100%;margin-top:6px;accent-color:var(--accent)}
+select{padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.stat{background:var(--bg);padding:14px 16px}
+.stat span{display:block;color:var(--mute);font-size:.85rem}
+.stat strong{font-size:1.65rem;font-weight:650;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+#verdict{margin:14px 0 18px;padding:11px 14px;border-radius:8px;font-weight:600}
+.pass{background:var(--okbg);color:var(--ok)}.fail{background:var(--badbg);color:var(--bad)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
+th,td{padding:7px 9px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+#res td{border-top:1px solid var(--line)}#res thead th{color:var(--mute);font-weight:500}
+#heat{border-collapse:separate;border-spacing:2px;min-width:520px}
+#heat td{text-align:center;border-radius:3px;color:#191919}
+#heat td.b{font-weight:700;color:#fff}
+#heat th{font-weight:500;color:var(--mute);text-align:center}
+#heat td.here{outline:3px solid var(--ink);outline-offset:-1px}
+.links{display:flex;flex-wrap:wrap;gap:8px 22px;padding:0;list-style:none}
+footer{padding:36px 20px 50px;color:var(--mute);font-size:.88rem}
+@media(max-width:760px){.tool{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header>
+<h1>When does climate cost break Vedanta's credit?</h1>
+<p>Move the sliders to put a carbon price and lost production days on the borrower, then see whether it still meets typical lending tests. Every input comes from public filings or a stated assumption.</p>
+</header>
+<main>
+<section class="tool" aria-label="Stress calculator">
+<div class="controls">
+<label>Borrower<select id="who"></select></label>
+<label>Carbon price <b id="pO"></b><input id="p" type="range" min="0" max="120" step="1" value="30"></label>
+<label>Share of emissions paid for <b id="sO"></b><input id="s" type="range" min="5" max="100" step="5" value="100"></label>
+<label>Passed on to customers <b id="tO"></b><input id="t" type="range" min="0" max="80" step="5" value="0"></label>
+<label>Outage days a year <b id="dO"></b><input id="d" type="range" min="0" max="120" step="1" value="0"></label>
+<p class="mute" style="margin:0">India's scheme today charges only for missing an intensity target, so the share paid is about 5% or less. A full auction would be 100%.</p>
+</div>
+<div>
+<div class="stats" aria-live="polite">
+<div class="stat"><span>Interest cover</span><strong id="icr"></strong></div>
+<div class="stat"><span>Net debt / EBITDA</span><strong id="lev"></strong></div>
+<div class="stat"><span>EBITDA, ₹ crore</span><strong id="eb"></strong></div>
+<div class="stat"><span>First test fails at</span><strong id="be"></strong></div>
+</div>
+<div id="verdict" role="status"></div>
+<div class="scroll"><table id="heat"><caption class="mute" style="text-align:left;padding-bottom:6px">Interest cover by carbon price (across) and outage days (down). ✕ = below 2.5x.</caption><tbody></tbody></table></div>
+</div>
+</section>
+<h2>Four climate scenarios</h2>
+<p class="mute">Full model: includes EU carbon border cost, insurance, climate capex, wider spreads and added debt. The calculator above holds debt and interest still.</p>
+<div class="scroll"><table id="res"><thead><tr><th>Scenario</th><th>Horizon</th><th>EBITDA, ₹ crore</th><th>Net debt / EBITDA</th><th>Interest cover</th><th>Implied rating</th><th>Notches down</th></tr></thead><tbody></tbody></table></div>
+<h2>Read or download</h2>
+<ul class="links">
+<li><a data-doc href="docs/01_risk_committee_memo.md">Risk committee memo</a></li>
+<li><a href="excel/Vedanta_Climate_Credit_Model.xlsx">Excel model</a></li>
+<li><a data-doc href="docs/07_sources_and_assumptions.md">Sources and assumptions</a></li>
+<li><a data-repo href="README.md">Code on GitHub</a></li>
+</ul>
+</main>
+<footer>Independent portfolio project. Not affiliated with Vedanta or any bank, and not investment, credit or legal advice. The 2.5x and 2.0x tests are proxies because actual loan covenants are not publicly disclosed.</footer>
+<script id="model-data" type="application/json">{"op_leverage": 1.25, "fx_cr": 9.387, "anchors": {"group": {"name": "Group FY26", "ebitda": 55976.0, "interest": 8351.0, "net_debt": 53254.0, "emissions": 71.4483, "leverage_test": 2.5}, "midcycle": {"name": "Group mid-cycle (FY25 EBITDA)", "ebitda": 43541.0, "interest": 8351.0, "net_debt": 53254.0, "emissions": 71.4483, "leverage_test": 2.5}, "vaml": {"name": "Vedanta Aluminium FY26", "ebitda": 25208.0, "interest": 3984.69, "net_debt": 37055.76, "emissions": 39.7539, "leverage_test": 2.0}, "vaml_latest": {"name": "Vedanta Aluminium Sep-26", "ebitda": 37774.29, "interest": 2724.12, "net_debt": 26442.0, "emissions": 39.7539, "leverage_test": 2.0}}, "results": {"group": [["Baseline", "1Y", 55676, 0.97, 6.62, "AA+", 0], ["Baseline", "5Y", 55131, 1.05, 6.18, "AA", 1], ["Baseline", "10Y", 54187, 1.22, 5.69, "AA", 1], ["Orderly", "1Y", 55602, 0.99, 6.54, "AA+", 0], ["Orderly", "5Y", 53009, 1.25, 5.52, "AA", 1], ["Orderly", "10Y", 45312, 2.02, 3.82, "A+", 3], ["Disorderly", "1Y", 55676, 0.97, 6.62, "AA+", 0], ["Disorderly", "5Y", 47147, 1.58, 4.47, "AA-", 2], ["Disorderly", "10Y", 26417, 5.21, 1.42, "BB+", 9], ["Hot House", "1Y", 54051, 1.01, 6.32, "AA", 1], ["Hot House", "5Y", 51756, 1.26, 5.45, "AA-", 2], ["Hot House", "10Y", 47889, 1.83, 4.15, "A+", 3], ["Combined Tail", "1Y", 54051, 1.01, 6.32, "AA", 1], ["Combined Tail", "5Y", 44310, 1.83, 4.0, "A+", 3], ["Combined Tail", "10Y", 22458, 7.0, 1.07, "BB", 10]], "midcycle": [["Baseline", "1Y", 43241, 1.25, 5.14, "AA", 0], ["Baseline", "5Y", 42719, 1.36, 4.74, "AA-", 1], ["Baseline", "10Y", 41801, 1.58, 4.34, "AA-", 1], ["Orderly", "1Y", 43167, 1.27, 5.08, "AA-", 1], ["Orderly", "5Y", 40590, 1.64, 4.19, "A+", 2], ["Orderly", "10Y", 32910, 2.82, 2.59, "A-", 4], ["Disorderly", "1Y", 43241, 1.25, 5.14, "AA", 0], ["Disorderly", "5Y", 34762, 2.15, 3.23, "A", 3], ["Disorderly", "10Y", 14087, 10.48, 0.64, "B", 10], ["Hot House", "1Y", 41951, 1.3, 4.89, "AA-", 1], ["Hot House", "5Y", 40046, 1.61, 4.21, "A+", 2], ["Hot House", "10Y", 36864, 2.3, 3.19, "A", 3], ["Combined Tail", "1Y", 41951, 1.3, 4.89, "AA-", 1], ["Combined Tail", "5Y", 32600, 2.47, 2.91, "A", 3], ["Combined Tail", "10Y", 11433, 14.32, 0.49, "B", 10]], "vaml": [["Baseline", "1Y", 24930, 1.51, 6.17, "AA", 0], ["Baseline", "5Y", 24462, 1.7, 5.43, "AA-", 1], ["Baseline", "10Y", 23623, 2.08, 4.66, "A+", 2], ["Orderly", "1Y", 24856, 1.56, 6.02, "AA", 0], ["Orderly", "5Y", 23062, 2.14, 4.5, "A+", 2], ["Orderly", "10Y", 17778, 3.99, 2.34, "BBB", 6], ["Disorderly", "1Y", 24930, 1.51, 6.17, "AA", 0], ["Disorderly", "5Y", 18982, 2.94, 3.12, "A-", 4], ["Disorderly", "10Y", 5008, 22.26, 0.35, "B", 10], ["Hot House", "1Y", 24178, 1.58, 5.92, "AA", 0], ["Hot House", "5Y", 22953, 2.01, 4.73, "A+", 2], ["Hot House", "10Y", 20958, 2.96, 3.31, "A", 3], ["Combined Tail", "1Y", 24178, 1.58, 5.92, "AA", 0], ["Combined Tail", "5Y", 17774, 3.37, 2.77, "A-", 4], ["Combined Tail", "10Y", 3763, 32.61, 0.25, "B", 10]], "vaml_latest": [["Baseline", "1Y", 37496, 0.72, 13.5, "AA+", 0], ["Baseline", "5Y", 37004, 0.84, 11.99, "AA+", 0], ["Baseline", "10Y", 36139, 1.05, 9.99, "AA+", 0], ["Orderly", "1Y", 37422, 0.75, 13.05, "AA+", 0], ["Orderly", "5Y", 35612, 1.08, 9.61, "AA+", 0], ["Orderly", "10Y", 30311, 1.95, 5.7, "AA-", 2], ["Disorderly", "1Y", 37496, 0.72, 13.5, "AA+", 0], ["Disorderly", "5Y", 31496, 1.42, 7.49, "AA+", 0], ["Disorderly", "10Y", 17465, 5.27, 2.01, "BBB-", 8], ["Hot House", "1Y", 36394, 0.76, 12.83, "AA+", 0], ["Hot House", "5Y", 34763, 1.05, 9.85, "AA+", 0], ["Hot House", "10Y", 32053, 1.69, 6.47, "AA", 1], ["Combined Tail", "1Y", 36394, 0.76, 12.83, "AA+", 0], ["Combined Tail", "5Y", 29584, 1.68, 6.3, "AA", 1], ["Combined Tail", "10Y", 14858, 7.16, 1.48, "BB", 10]]}}</script>
+<script>
+const M=JSON.parse(document.getElementById('model-data').textContent),$=i=>document.getElementById(i);
+const PR=[0,10,20,30,40,50,60,80,100],DY=[0,10,20,30,45,60,90];
+const RAMP=[[14,61,126],[37,125,224],[132,185,243],[204,227,253]];
+$('who').innerHTML=Object.entries(M.anchors).map(([k,a])=>`<option value="${k}">${a.name}</option>`).join('');
+const calc=(a,p,s,t,d)=>{const x=d/365;return a.ebitda*(1-M.op_leverage*x)-p*M.fx_cr*a.emissions*s*(1-t)*(1-x)};
+const breakeven=(a,need,s,t,d)=>{const x=d/365;return Math.max(0,a.ebitda*(1-M.op_leverage*x)-need)/(M.fx_cr*a.emissions*s*(1-t)*(1-x))};
+const colour=v=>{const z=Math.min(1,Math.max(0,v/7))*3,i=Math.min(2,Math.floor(z)),f=z-i;return`rgb(${RAMP[i].map((c,k)=>Math.round(c+(RAMP[i+1][k]-c)*f))})`};
+const n0=v=>Math.round(v).toLocaleString('en-IN');
+function draw(){
+ const a=M.anchors[$('who').value],p=+$('p').value,s=$('s').value/100,t=$('t').value/100,d=+$('d').value;
+ $('pO').textContent='$'+p+'/t';$('sO').textContent=$('s').value+'%';$('tO').textContent=$('t').value+'%';$('dO').textContent=d;
+ const e=calc(a,p,s,t,d),icr=e/a.interest,lev=e>0?a.net_debt/e:Infinity,cap=a.leverage_test;
+ $('icr').textContent=icr.toFixed(1)+'x';$('lev').textContent=e>0?lev.toFixed(1)+'x':'n/m';$('eb').textContent=n0(e);
+ const b=Math.min(breakeven(a,2.5*a.interest,s,t,d),breakeven(a,a.net_debt/cap,s,t,d));
+ $('be').textContent=b>999?'over $999/t':'$'+b.toFixed(0)+'/t';
+ const f=[];if(icr<2.5)f.push('interest cover below 2.5x');if(lev>cap)f.push(`leverage above ${cap.toFixed(1)}x`);
+ $('verdict').className=f.length?'fail':'pass';
+ $('verdict').textContent=f.length?'✕ Fails: '+f.join(' and '):`✓ Passes both tests (2.5x interest cover, ${cap.toFixed(1)}x leverage)`;
+ const near=(L,v)=>L.reduce((m,c)=>Math.abs(c-v)<Math.abs(m-v)?c:m),np=near(PR,p),nd=near(DY,d);
+ $('heat').tBodies[0].innerHTML='<tr><th></th>'+PR.map(q=>`<th>$${q}</th>`).join('')+'</tr>'+DY.map(y=>`<tr><th>${y} days</th>`+PR.map(q=>{const v=calc(a,q,s,t,y)/a.interest,bad=v<2.5;return`<td class="${v<3.2?'b':''}${q===np&&y===nd?' here':''}" style="background:${colour(v)}" title="$${q}/t and ${y} days: interest cover ${v.toFixed(2)}x">${v.toFixed(1)}${bad?' ✕':''}</td>`}).join('')+'</tr>').join('');
+ $('res').tBodies[0].innerHTML=M.results[$('who').value].map(r=>`<tr><td>${r[0]}</td><td>${{'1Y':'1 year','5Y':'5 years','10Y':'10 years'}[r[1]]}</td><td>${n0(r[2])}</td><td>${r[3].toFixed(1)}x</td><td>${r[4].toFixed(1)}x</td><td>${r[5]}</td><td>${r[6]}</td></tr>`).join('');
+}
+['who','p','s','t','d'].forEach(i=>$(i).addEventListener('input',draw));draw();
+if(location.hostname.endsWith('.github.io')){const u='https://github.com/'+location.hostname.split('.')[0]+'/'+location.pathname.split('/')[1];
+ document.querySelectorAll('[data-doc]').forEach(a=>a.href=u+'/blob/main/'+a.getAttribute('href'));document.querySelector('[data-repo]').href=u}
+</script>
+</body>
+</html>

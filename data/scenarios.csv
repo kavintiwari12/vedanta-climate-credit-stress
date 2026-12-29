@@ -1,0 +1,16 @@
+scenario,horizon,india_carbon_usd,priced_shortfall,wide_coverage,pass_through,eua_eur,cbam_phase,cbam_indirect,physical_mult,bi_recovery,premium_uplift,climate_capex_inr_cr,disclosure_inr_cr,ev_multiple_haircut,rationale
+Baseline,1Y,8.5,0.02,0,0.0,82,0.05,0,1.0,0.35,0.10,1000,30,0.00,CCC near INR 800/t from published analyst ranges; small target miss
+Baseline,5Y,15,0.03,0,0.0,100,0.485,0,1.15,0.35,0.20,1500,40,0.03,Enacted CBAM phase-in; slow CCTS tightening
+Baseline,10Y,25,0.05,0,0.0,120,1.0,0,1.3,0.30,0.40,1500,50,0.05,Full CBAM phase-in on direct emissions
+Orderly,1Y,10,0.03,0,0.0,90,0.05,0,1.0,0.35,0.10,3000,40,0.02,Early signal; renewable build starts
+Orderly,5Y,50,0.12,1,0.3,150,0.485,0,1.1,0.35,0.20,4000,60,0.08,India price at about half the low end of the NGFS global 2030 range
+Orderly,10Y,100,0.25,1,0.3,220,1.0,0,1.2,0.30,0.35,2500,60,0.12,About one third of the NGFS 2035 global shadow price
+Disorderly,1Y,8.5,0.02,0,0.0,82,0.05,0,1.0,0.35,0.10,1000,30,0.02,Flat near-term policy
+Disorderly,5Y,75,0.20,1,0.1,170,0.485,1,1.3,0.25,0.50,7500,80,0.18,Sharp post-2028 spike; CBAM widened to power emissions
+Disorderly,10Y,150,0.40,1,0.15,240,1.0,1,1.6,0.20,0.80,5000,80,0.28,Half of the NGFS 2035 global shadow price; allocation cut fast
+Hot House,1Y,8.5,0.02,0,0.0,82,0.05,0,3.0,0.25,0.40,1500,30,0.02,Severe monsoon or heat year
+Hot House,5Y,12,0.03,0,0.0,90,0.485,0,5.0,0.15,1.00,2500,40,0.10,Repeated acute events; insurance repriced
+Hot House,10Y,15,0.04,0,0.0,100,1.0,0,8.0,0.0,2.00,3000,50,0.20,Chronic heat and water limits; interruption cover not renewed
+Combined Tail,1Y,8.5,0.02,0,0.0,82,0.05,0,3.0,0.25,0.40,1500,30,0.02,Hot House physical + Disorderly policy (stress overlay; not an NGFS scenario)
+Combined Tail,5Y,75,0.20,1,0.1,170,0.485,1,5.0,0.15,1.00,8500,80,0.22,Overlay
+Combined Tail,10Y,150,0.40,1,0.15,240,1.0,1,8.0,0.0,2.00,6500,80,0.35,Overlay

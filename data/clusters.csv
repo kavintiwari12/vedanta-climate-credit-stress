@@ -1,0 +1,8 @@
+cluster,state,segment,ebitda_inr_cr,share_basis,is_aluminium,base_outage_days,base_derate
+Odisha aluminium complex (Jharsuguda + Lanjigarh),Odisha,Aluminium,19279.5,Aluminium EBITDA x 75.6% volume share,1,3,0.004
+BALCO Korba,Chhattisgarh,Aluminium,6222.5,Aluminium EBITDA x 24.4% volume share,1,4,0.006
+Hindustan Zinc,Rajasthan,Zinc-lead-silver,22056,Reported segment EBITDA,0,3,0.004
+Cairn oil and gas,Rajasthan,Oil and gas,4350,Reported segment EBITDA,0,3,0.005
+Zinc International (Gamsberg / Black Mountain),South Africa,Zinc,1321,Reported segment EBITDA,0,2,0.003
+Power (Mansa / Meenakshi / Athena),Punjab; Andhra Pradesh; Chhattisgarh,Power,1623,Reported segment EBITDA,0,4,0.006
+Iron ore; steel; ports; other,Goa; Karnataka; Jharkhand; AP,Other,1124,Residual to reported consolidated EBITDA,0,5,0.003

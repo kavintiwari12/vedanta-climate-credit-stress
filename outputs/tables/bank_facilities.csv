@@ -1,0 +1,6 @@
+facility,rating_base,rating_stress,pd_base,pd_stress,lgd_base,lgd_stress,el_base_bps,el_stress_bps,el_change_bps,rw_base,rw_stress,spread_change_bps,mtm_pct
+Revolving credit (unsecured),AA+,A,0.004,0.016,0.4,0.5,16.0,80.0,64.0,0.40929,0.98274,210.0,-0.01927
+Secured term loan (plant + current assets),AA+,A,0.004,0.016,0.2875,0.41562,11.5,66.5,55.0,0.50722,1.1721,210.0,-0.06803
+Unsecured bond / NCD,AA+,A,0.004,0.016,0.4,0.55,16.0,88.0,72.0,0.60689,1.39437,210.0,-0.05316
+Commodity hedge line (uncollateralised),AA+,A,0.004,0.016,0.45,0.6,18.0,96.0,78.0,0.51602,1.26475,210.0,-0.02829
+HoldCo bond (Vedanta Resources) - reference,A+,BBB,0.0115,0.045,0.6,0.75,69.0,337.5,268.5,1.54804,2.71422,350.0,-0.11339

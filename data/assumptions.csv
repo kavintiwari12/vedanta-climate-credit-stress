@@ -1,0 +1,25 @@
+key,value,unit,low,high,rationale
+tax_rate,0.2517,ratio,0.2517,0.3494,Modelled as the Section 115BAA corporate rate. The actual blended rate differs by entity
+eur_usd,1.15,USD per EUR,1.05,1.25,Single stated FX assumption for CBAM conversion
+shares_crore,391,crore shares,390,392,Share count used only for market cap and dividend derivation. Verify in filing
+al_jharsuguda_share,0.756,ratio,0.74,0.78,Volume split from Q2 FY27 output slide (about 467-470 kt vs 150-178 kt)
+smelter2_share,0.70,ratio,0.65,0.75,Smelter II share of Jharsuguda output from the 1.238 Mt FY24 baseline production
+op_leverage,1.25,x,1.1,1.5,EBITDA lost per unit of output lost because fixed costs keep running
+insurance_premium_base,400,INR crore/yr,250,600,Proxy = 0.25% of assumed INR 1.6 lakh crore insured value. Not publicly disclosed
+eu_share_aluminium,0.15,ratio,0.05,0.29,CDP 2022 said about 29% went to Europe. CDP 2023 said no large EU market. Current share not publicly disclosed
+cbam_ee_direct,1.9,tCO2e/t,1.6,2.3,Direct (non-power) embedded emissions of primary aluminium
+cbam_ee_indirect,13.0,tCO2e/t,11,14,Coal-power emissions per tonne. Outside CBAM scope for aluminium today
+cbam_benchmark,1.46,tCO2e/t,1.3,1.6,Free-allocation benchmark proxy. Verify against the current EU benchmark
+diversion_cap,300,USD/t,200,400,CBAM cost per tonne is capped at the cost of selling the tonne outside the EU instead
+dividend_flex,0.5,ratio,0,0.75,Share of a cash-flow loss absorbed by cutting dividends or growth capex
+new_debt_rate,0.0885,ratio,0.08,0.11,Set to the FY26 reported average interest rate
+reprice_1y,0.29,ratio,0.29,0.45,FY27 maturities 23700 / gross debt 81740
+reprice_5y,0.80,ratio,0.7,0.95,FY27-FY29 maturities are 65% of gross debt plus part of later debt
+reprice_10y,1.0,ratio,1,1,All debt reprices within ten years
+midcycle_equity_multiple,7.0,x,5.5,8.0,Mid-cycle EV/EBITDA for comparison with the market-implied multiple
+rf,0.0675,ratio,0.065,0.072,Indian 10-year government yield proxy. Verify on the valuation date
+erp,0.07,ratio,0.06,0.08,India equity risk premium proxy
+beta_u,1.05,x,0.9,1.3,Unlevered beta proxy for diversified metals
+vaml_da,3000,INR crore,2500,3500,Proxy D&A for VAML. Not yet available in audited accounts
+vaml_sustaining_capex,1500,INR crore,1000,2500,Proxy. Not publicly disclosed
+vaml_cash,4339,INR crore,4000,5000,Liquid surplus at 31 Mar 2026 (Crisil 16 Jul 2026). Used to gross up the Sept 2026 net debt
